@@ -31,7 +31,7 @@ Replace `/path/to/bams` with the folder that holds your BAM, and `S1.bam` with i
 docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
   -v "$PWD/results:/out" \
   -v /path/to/bams:/data:ro \
-  vyellapa/ballad:0.1.0 run --bam /data/S1.bam --outdir /out --threads 8
+  vyellapa/ballad:0.1.1 run --bam /data/S1.bam --outdir /out --threads 8
 ```
 
 What the parts mean:
@@ -53,7 +53,7 @@ The sample name is the BAM file name without `.bam` (here `S1`); set another wit
 BAM:
 
 ```bash
-  vyellapa/ballad:0.1.0 run --bam /data/S1.bam --counts /data/S1.HTSeq --outdir /out --threads 8
+  vyellapa/ballad:0.1.1 run --bam /data/S1.bam --counts /data/S1.HTSeq --outdir /out --threads 8
 ```
 
 **No BAM** (archived samples)? A HaplotypeCaller VCF and HTSeq gene counts are enough; see

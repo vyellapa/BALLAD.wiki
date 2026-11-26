@@ -5,7 +5,7 @@ All examples use Docker. For Singularity / Apptainer, see [Singularity](Singular
 ```bash
 docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
   -v "$PWD/results:/out" -v /path/to/data:/data:ro \
-  vyellapa/ballad:0.1.0 COMMAND [options]
+  vyellapa/ballad:0.1.1 COMMAND [options]
 ```
 
 Paths after the image name are paths **inside** the container (`/data/...`, `/out/...`).
@@ -56,7 +56,7 @@ plots).
 ### BAM (recommended)
 
 ```bash
-... vyellapa/ballad:0.1.0 run --bam /data/S1.bam --outdir /out --threads 8
+... vyellapa/ballad:0.1.1 run --bam /data/S1.bam --outdir /out --threads 8
 ```
 
 Gene counts are made from the BAM (Ensembl 102 genes, htseq-count union mode, library strandedness detected
@@ -72,7 +72,7 @@ fit it best; see [Advanced](Advanced#an-in-house-expression-reference).
 For archived samples where only the variant calls and gene counts were kept:
 
 ```bash
-... vyellapa/ballad:0.1.0 run --vcf /data/S1.HaplotypeCaller.vcf --counts /data/S1.HTSeq --sample S1 --outdir /out
+... vyellapa/ballad:0.1.1 run --vcf /data/S1.HaplotypeCaller.vcf --counts /data/S1.HTSeq --sample S1 --outdir /out
 ```
 
 Allele counts are taken from the VCF's `FORMAT/AD` at the 1000 Genomes sites. A VCF lists only variant sites, so
@@ -89,7 +89,7 @@ it only to use `--pileup bcftools`, or to have the FASTA's build checked as well
 ```bash
 docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
   -v "$PWD/results:/out" -v /path/to/bams:/data:ro -v /path/to/hg38_dir:/ref:ro \
-  vyellapa/ballad:0.1.0 run --bam /data/S1.bam --ref /ref/hg38.fa --pileup bcftools --outdir /out --threads 8
+  vyellapa/ballad:0.1.1 run --bam /data/S1.bam --ref /ref/hg38.fa --pileup bcftools --outdir /out --threads 8
 ```
 
 The FASTA needs its `.fai` index next to it (`samtools faidx hg38.fa`).
@@ -102,7 +102,7 @@ The FASTA needs its `.fai` index next to it (`samtools faidx hg38.fa`).
 for bam in /path/to/bams/*.bam; do
   docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
     -v "$PWD/results:/out" -v /path/to/bams:/data:ro \
-    vyellapa/ballad:0.1.0 run --bam "/data/$(basename "$bam")" --outdir /out --threads 8 \
+    vyellapa/ballad:0.1.1 run --bam "/data/$(basename "$bam")" --outdir /out --threads 8 \
     > "results/$(basename "$bam" .bam).console.log" 2>&1
 done
 ```
