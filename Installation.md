@@ -5,14 +5,14 @@ Pick the route that matches where you will run it.
 
 | Where you run | Use | Image |
 |---|---|---|
-| Laptop or workstation (Linux, macOS, Windows) | [Docker](#docker) | `vyellapa/ballad:0.1.2` |
-| HPC cluster | [Singularity / Apptainer](Singularity) | `vyellapa/ballad:0.1.2` |
+| Laptop or workstation (Linux, macOS, Windows) | [Docker](#docker) | `vyellapa/ballad:0.1.3` |
+| HPC cluster | [Singularity / Apptainer](Singularity) | `vyellapa/ballad:0.1.3` |
 | Development, or no containers | [From source](#from-source-conda) | |
 
 The image contains everything except the hg38 FASTA, which the default run does not need: the tools (Python, R,
 numbat, cellsnp-lite, samtools, bcftools), the diploid B-ALL expression reference, the Ensembl 102 gene annotation and
 the 1000 Genomes SNP site lists. `vyellapa/ballad:latest` points at the newest version; use a version tag such as
-`0.1.2` in pipelines so results stay reproducible.
+`0.1.3` in pipelines so results stay reproducible.
 
 ## Docker
 
@@ -25,13 +25,13 @@ the 1000 Genomes SNP site lists. `vyellapa/ballad:latest` points at the newest v
 4. Download the image (once):
 
    ```bash
-   docker pull --platform linux/amd64 vyellapa/ballad:0.1.2
+   docker pull --platform linux/amd64 vyellapa/ballad:0.1.3
    ```
 
 5. Check that it works:
 
    ```bash
-   docker run --rm --platform linux/amd64 vyellapa/ballad:0.1.2 check
+   docker run --rm --platform linux/amd64 vyellapa/ballad:0.1.3 check
    ```
 
    You should see the tool versions and the built-in resources:
@@ -60,8 +60,8 @@ single `.sif` file (put it on a project or scratch filesystem):
 
 ```bash
 module load singularity        # or apptainer; the module name depends on your cluster
-singularity pull ballad_0.1.2.sif docker://vyellapa/ballad:0.1.2
-singularity run --cleanenv ballad_0.1.2.sif check
+singularity pull ballad_0.1.3.sif docker://vyellapa/ballad:0.1.3
+singularity run --cleanenv ballad_0.1.3.sif check
 ```
 
 Running it, SLURM jobs and troubleshooting: **[Singularity](Singularity)**.

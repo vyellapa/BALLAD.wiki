@@ -4,11 +4,11 @@
 
 ```bash
 docker run --rm -it --platform linux/amd64 --user "$(id -u):$(id -g)" \
-  -v "$PWD/results:/out" vyellapa/ballad:0.1.2 bash
+  -v "$PWD/results:/out" vyellapa/ballad:0.1.3 bash
 ```
 
 The code is in `/opt/ballad` (`ballad.py`, `R/`), the built-in resources in `/opt/ballad/resources`. With Singularity:
-`singularity exec --cleanenv ballad_0.1.2.sif bash`.
+`singularity exec --cleanenv ballad_0.1.3.sif bash`.
 
 ## Rerunning the caller with other settings
 
@@ -17,7 +17,7 @@ Rerun the plot afterwards so it shows the new calls:
 
 ```bash
 docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" -v "$PWD/results:/out" \
-  vyellapa/ballad:0.1.2 bash -c '
+  vyellapa/ballad:0.1.3 bash -c '
     Rscript /opt/ballad/R/call_arms.R --sample S1 --sample_dir /out/S1 --boot 500 > /out/S1/logs/calls.log 2>&1 &&
     Rscript /opt/ballad/R/plot_genome.R --sample S1 --sample_dir /out/S1 >> /out/S1/logs/plot.log 2>&1'
 ```
@@ -74,7 +74,7 @@ built-in one by mounting it over it:
 docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
   -v "$PWD/results:/out" -v /path/to/bams:/data:ro \
   -v "$PWD/my_reference/ball_reference.rds:/opt/ballad/resources/ball_reference.rds:ro" \
-  vyellapa/ballad:0.1.2 run --bam /data/S1.bam --outdir /out --threads 8
+  vyellapa/ballad:0.1.3 run --bam /data/S1.bam --outdir /out --threads 8
 ```
 
 or, for source installs, copy it into `resources/`. The reference stores each sample's column under its file name (the

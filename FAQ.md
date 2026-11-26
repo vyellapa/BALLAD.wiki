@@ -47,7 +47,7 @@ folder exists and is yours.
 `docker system prune`.
 
 **A step failed**: the console names the failing command; the details are in `results/<sample>/logs/` (`count.log`,
-`cellsnp.log`, `numbat.log`, `calls.log`, `plot.log`).
+`cellsnp.chr*.log`, `numbat.log`, `calls.log`, `plot.log`).
 
 ## Runtime and resources
 

@@ -10,8 +10,8 @@ The image becomes a single `.sif` file. Put it on a project or scratch filesyste
 ```bash
 module load singularity             # or: module load apptainer (the module name depends on your cluster)
 cd /path/to/project
-singularity pull ballad_0.1.2.sif docker://vyellapa/ballad:0.1.2
-singularity run --cleanenv ballad_0.1.2.sif check
+singularity pull ballad_0.1.3.sif docker://vyellapa/ballad:0.1.3
+singularity run --cleanenv ballad_0.1.3.sif check
 ```
 
 `check` should list the tool versions and end with `panel sites: 5424868`.
@@ -32,7 +32,7 @@ mkdir -p results
 singularity run --cleanenv --no-home \
   --bind "$PWD/results":/out \
   --bind /path/to/bams:/data:ro \
-  ballad_0.1.2.sif run --bam /data/S1.bam --outdir /out --threads 8
+  ballad_0.1.3.sif run --bam /data/S1.bam --outdir /out --threads 8
 ```
 
 This runs every step: gene counts, allele counts at the 1000 Genomes sites, the expression model, the allele +
@@ -48,13 +48,13 @@ expression caller and the plots.
 | `--outdir /out` | write results to the bound output folder |
 | `--threads 8` | cores to use |
 
-**Variations** (only the part after `ballad_0.1.2.sif` changes):
+**Variations** (only the part after `ballad_0.1.3.sif` changes):
 
 ```bash
-ballad_0.1.2.sif run --bam /data/S1.bam --counts /data/S1.HTSeq --outdir /out --threads 8      # your own HTSeq counts
-ballad_0.1.2.sif run --vcf /data/S1.HaplotypeCaller.vcf --counts /data/S1.HTSeq \
+ballad_0.1.3.sif run --bam /data/S1.bam --counts /data/S1.HTSeq --outdir /out --threads 8      # your own HTSeq counts
+ballad_0.1.3.sif run --vcf /data/S1.HaplotypeCaller.vcf --counts /data/S1.HTSeq \
   --sample S1 --outdir /out                                                                 # no BAM (see Usage)
-ballad_0.1.2.sif run --bam /data/S1.bam --steps numbat --outdir /out                           # redo the calls only
+ballad_0.1.3.sif run --bam /data/S1.bam --steps numbat --outdir /out                           # redo the calls only
 ```
 
 To use `--pileup bcftools`, also bind the folder with the hg38 FASTA and its `.fai`
@@ -95,7 +95,7 @@ S=$(basename "$BAM" .bam)
 OUT=/scratch/$USER/ballad_results; mkdir -p "$OUT"
 singularity run --cleanenv --no-home \
   --bind "$OUT":/out --bind "$(dirname "$BAM")":/data:ro \
-  /path/to/project/ballad_0.1.2.sif run --bam "/data/$S.bam" --outdir /out --threads "$SLURM_CPUS_PER_TASK"
+  /path/to/project/ballad_0.1.3.sif run --bam "/data/$S.bam" --outdir /out --threads "$SLURM_CPUS_PER_TASK"
 ```
 
 ```bash
