@@ -71,8 +71,7 @@ BALLAD is new and not yet validated on a cohort. Check its calls against cytogen
 
 ## Citation
 
-A manuscript is in preparation. Until then, please cite this repository (https://github.com/vyellapa/BALLAD) and the
-software and data listed under [Third-party software and data](#third-party-software-and-data).
+Please cite this repository (https://github.com/vyellapa/BALLAD) and the software and data listed under [Third-party software and data](#third-party-software-and-data).
 
 ## Contact
 
