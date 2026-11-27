@@ -59,13 +59,22 @@ plots).
 ... vyellapa/ballad:0.1.3 run --bam /data/S1.bam --outdir /out --threads 8
 ```
 
-Gene counts are made from the BAM (Ensembl 102 genes, htseq-count union mode, library strandedness detected
-automatically), and alleles are counted at the 1000 Genomes sites. Duplicates, secondary and unmapped reads, and reads
-with mapping quality below 20 are skipped.
+Gene counts are made from the BAM: Ensembl 102 genes, htseq-count union mode, library strandedness detected
+automatically, uniquely mapped reads with mapping quality ≥ 10, duplicates kept (as htseq-count), one count per
+fragment (read 1) for paired-end data. Alleles are counted at the 1000 Genomes sites, skipping duplicates, secondary
+and unmapped reads, and reads with mapping quality below 20.
 
 **HTSeq counts from your own pipeline:** add `--counts /data/S1.HTSeq` (two columns: Ensembl gene ID and count; the
 `__no_feature`-style lines at the end are ignored). Gene counts made the same way as the expression reference's
 fit it best; see [Advanced](Advanced#an-in-house-expression-reference).
+
+**Coming from MD-ALL / RNAseqCNV:** MD-ALL's preprocessing pipeline counts with
+`htseq-count -m intersection-strict -s no -a 10` (Ensembl 102) on a STAR BAM. BALLAD's own counts differ in mode (union)
+and strandedness (stranded libraries are counted stranded), so per-gene counts differ somewhat. If you already have
+that pipeline's `.HTSeq` file, pass it with `--counts` to use exactly those counts (the plain or the `DUX4patched` file;
+the DUX4 patch does not affect copy number). How counts become expression also differs: RNAseqCNV uses a DESeq2
+variance-stabilised ratio to the reference median and per-arm weighted medians; BALLAD fits the sample as a mixture of
+the reference samples (numbat) and segments the per-gene log ratio together with the allele data.
 
 ### No BAM: VCF + gene counts
 

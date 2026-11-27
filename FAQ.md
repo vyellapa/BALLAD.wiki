@@ -28,6 +28,11 @@ events (see [Interpreting Results](Interpreting-Results#3-loh)).
 **Which gene counts does `--counts` take?** HTSeq-style: two tab-separated columns, Ensembl gene ID (version suffix
 allowed) and count. Lines starting with `__` are ignored.
 
+**Are BALLAD's gene counts the same as MD-ALL's?** Not exactly. Both use Ensembl 102, mapping quality ≥ 10, unique
+reads and keep duplicates, but MD-ALL's pipeline runs htseq-count in intersection-strict mode, unstranded, while
+BALLAD counts in union mode and stranded when the library is stranded. To use MD-ALL's counts exactly, pass its
+`.HTSeq` file with `--counts` ([Usage](Usage#bam-recommended)).
+
 ## Errors
 
 **`chr1 length ..., expected 248956422 (hg38/GRCh38)`**: the BAM (or `--ref`) is not hg38.
